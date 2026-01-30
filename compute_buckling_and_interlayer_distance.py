@@ -190,8 +190,8 @@ def bond_length_analysis(initial_xyz, final_xyz, layers_list):
     return list(change_in_bond_length_wrt_bulk*100)#, bond_length_initial_for_layers, bond_length_final_for_layers
 
 
-initial_xyz = '110_initial.in'
-final_xyz = '110_final.traj'
+# initial_xyz = '110_initial.in'
+# final_xyz = '110_final.traj'
 
 # syms, ind, position, sorted_list = load_xyz(initial_xyz)
 # layers = layers_by_z(sorted_list, 7, position[:,2])
@@ -218,18 +218,19 @@ file_structure = [['100_initial.in', '100_final.traj', 12],['110_initial.in', '1
                   ['331_0_initial.in', '331_0_final.traj', 8],['331_1_initial.in', '331_1_final.traj', 8],
                   ['211_initial.in', '211_final.traj', 6]]
 
-# for structure in file_structure:
-#     # print('-'*15)
-#     print(structure[0]+'\n')
-#     syms, ind, position, sorted_list = load_xyz(structure[0])
-#     layers = layers_by_z(sorted_list, structure[2], position[:, 2])
-#     a, b, c = compute_buckling_within_a_layer(structure[0], structure[1], layers_list=layers)
-#     print(a, (np.array(np.abs(b))+np.array(np.abs(c)))/2)
-#     # print(structure[0], interlayer_distances(structure[0], structure[1], layers_list=layers))
-#     # print(structure[0], bond_length_analysis(structure[0], structure[1], layers_list=layers))
-#     # print('-' * 15+'\n')
+for structure in file_structure:
+    # print('-'*15)
+    print(structure[0]+'\n')
+    syms, ind, position, sorted_list = load_xyz(f'initial_and_final_structures/{structure[0]}')
+    layers = layers_by_z(sorted_list, structure[2], position[:, 2])
+    # a, b, c = compute_buckling_within_a_layer(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers)
+    # print(a, (np.array(np.abs(b))+np.array(np.abs(c)))/2)
+    print(structure[0], compute_buckling_within_a_layer(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers))
+    # print(structure[0], interlayer_distances(structure[0], structure[1], layers_list=layers))
+    # print(structure[0], bond_length_analysis(structure[0], structure[1], layers_list=layers))
+    # print('-' * 15+'\n')
 
-syms, ind, position, sorted_list = load_xyz('111_25_initial.in')
-layers = layers_by_z(sorted_list, 7, position[:, 2])
-a, b, c = compute_buckling_within_a_layer('111_25_initial.in', '111_25_final.traj', layers_list=layers)
-print(a,b,c)
+# syms, ind, position, sorted_list = load_xyz('111_25_initial.in')
+# layers = layers_by_z(sorted_list, 7, position[:, 2])
+# a, b, c = compute_buckling_within_a_layer('111_25_initial.in', '111_25_final.traj', layers_list=layers)
+# print(a,b,c)
