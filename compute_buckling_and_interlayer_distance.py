@@ -85,19 +85,19 @@ def compute_buckling_within_a_layer(initial_xyz, final_xyz, layers_list):
     O_ind = [atom.index for atom in surface_intial if atom.symbol == 'O']
     # print(O_ind)
     O_layers_list = [[x for x in sublist if x in O_ind] for sublist in layers_list]
-    print(O_layers_list)
+    # print(O_layers_list)
 
     for layer in O_layers_list:
         buckling_array  = np.round(z_position_final[layer] - z_position_initial[layer],3)
-        print(buckling_array)
+        # print(buckling_array)
         # print(buckling_array)
         buckling_value_by_layers_O.append(np.mean(buckling_array))
 
     Co_ind = [atom.index for atom in surface_intial if atom.symbol == 'Co']
     # print(Co_ind)
     Co_layers_list = [[x for x in sublist if x in Co_ind] for sublist in layers_list]
-    print(Co_layers_list)
-    print(layers_list)
+    # print(Co_layers_list)
+    # print(layers_list)
 
     for layer in Co_layers_list:
         buckling_array = np.round(z_position_final[layer] - z_position_initial[layer], 3)
@@ -220,14 +220,14 @@ file_structure = [['100_initial.in', '100_final.traj', 12],['110_initial.in', '1
 
 for structure in file_structure:
     # print('-'*15)
-    print(structure[0]+'\n')
+    # print(structure[0]+'\n')
     syms, ind, position, sorted_list = load_xyz(f'initial_and_final_structures/{structure[0]}')
     layers = layers_by_z(sorted_list, structure[2], position[:, 2])
     # a, b, c = compute_buckling_within_a_layer(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers)
     # print(a, (np.array(np.abs(b))+np.array(np.abs(c)))/2)
-    print(structure[0], compute_buckling_within_a_layer(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers))
-    # print(structure[0], interlayer_distances(structure[0], structure[1], layers_list=layers))
-    # print(structure[0], bond_length_analysis(structure[0], structure[1], layers_list=layers))
+    # print(structure[0], compute_buckling_within_a_layer(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers))
+    # print(structure[0], interlayer_distances(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers))
+    print(structure[0], bond_length_analysis(f'initial_and_final_structures/{structure[0]}', f'initial_and_final_structures/{structure[1]}', layers_list=layers))
     # print('-' * 15+'\n')
 
 # syms, ind, position, sorted_list = load_xyz('111_25_initial.in')
