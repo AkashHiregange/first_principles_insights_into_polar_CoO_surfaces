@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-labels = [r'(100)-Co$^{o}_{2}$O$_{4}$-Co$^{t}$', r'(111)-Co$^{t}$-O$_{4}$', r'(211)-O$_{2}$-Co$^{o}_{2}$O$_{4}$', r'(311)-O$_{4}$-Co$^{o}$']
+labels = [r'(100)', r'(111)-O-100', r'(311)-O-100', r'(331)-O-100']
 facet_list_imp = ['100_A_initial.in','111_C_initial.in','211_A_initial.in','311_A_initial.in']
 markers = [
     'o',  # circle
