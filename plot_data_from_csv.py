@@ -2,9 +2,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-facet_list = ['100','110','111-O-100','311-O','331-O','211','111-O-oct','111-O-75','111-O-50','111-O-25','111-Co','311-Co','331-Co']
-labels = ['(100)','(111)-O-100','(311)-O','(331)-O','211','111-O-oct','111-O-75','111-O-50','111-O-25','111-Co','311-Co','331-Co', '(110)']
-facet_list_imp = ['100','111-O-100','311-O','331-O']
+labels = [r'(100)-Co$^{o}_{2}$O$_{4}$-Co$^{t}$', r'(111)-Co$^{t}$-O$_{4}$', r'(211)-O$_{2}$-Co$^{o}_{2}$O$_{4}$', r'(311)-O$_{4}$-Co$^{o}$']
+facet_list_imp = ['100_A_initial.in','111_C_initial.in','211_A_initial.in','311_A_initial.in']
 markers = [
     'o',  # circle
     's','D',  # diamond  # square
@@ -41,7 +40,8 @@ colors = [
     '#d62728',  # red
 ]
 
-data = pd.read_csv('buckling_complete.csv')
+data = pd.read_csv('bond_length_change.csv')
+print(data.head())
 
 fig = plt.figure()
 
@@ -49,18 +49,19 @@ for i, facet in enumerate(facet_list_imp):
     # x = ['b$_1$', 'b$_2$', 'b$_3$', 'b$_4$']
     # x = ['$\Delta$d$_{12}$', '$\Delta$d$_{23}$', '$\Delta$d$_{34}$', '$\Delta$d$_{45}$']
     #      '$\Delta$d$_{56}$']
-    x=[1,2,3,4]
+    # x=['1','2','3','4']
     # x=['12','23','34','45']
-    # x = ['$\Delta$r$^{\mathrm{Co-O}}_{1}$', '$\Delta$r$^{\mathrm{Co-O}}_{2}$', '$\Delta$r$^{\mathrm{Co-O}}_{3}$', '$\Delta$r$^{\mathrm{Co-O}}_{4}$']
+    x = ['$\Delta$r$^{\mathrm{Co-O}}_{1}$', '$\Delta$r$^{\mathrm{Co-O}}_{2}$', '$\Delta$r$^{\mathrm{Co-O}}_{3}$', '$\Delta$r$^{\mathrm{Co-O}}_{4}$']
     #      '$\Delta$d$_{56}$']]
     y = data[facet]
     plt.scatter(x, y[:4], marker=markers[i], color=colors[i], label=labels[i])
-plt.ylabel('b$_i$ (Å)')
-# plt.ylabel('$\Delta$r$^{\mathrm{Co-O}}_{i}$ (%)')
+# plt.ylabel('b$_i$ (Å)')
+plt.ylabel('$\Delta$r$^{\mathrm{Co-O}}_{i}$ (%)')
 # plt.ylabel('$\Delta$d$_{ij}$ (%)')
 plt.xlabel('$i$ (Layer number)')
-plt.xticks([1,2,3,4])
+# plt.xlabel('$ij$ (Adjacent layer number)')
+# plt.xticks([1,2,3,4])
 
 plt.legend()
-plt.savefig('buckling_complete.png', dpi=400)
+plt.savefig('bond_length_change_plot_Co3O4.png', dpi=400)
 plt.show()
